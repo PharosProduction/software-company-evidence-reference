@@ -1,0 +1,2 @@
+chain,token_ref,owner_ref,spender_ref,allowance_observation,observation_context,connection_state,proposed_application_action,verified_outcome_or_pending,owner
+,,,,,,,,,
