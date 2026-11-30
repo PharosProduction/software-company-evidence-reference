@@ -1,0 +1,2 @@
+release_ref,checked_url,acceptance_condition,before_evidence,after_evidence,declared_canonical,index_directives,evidence_context,decision,owner
+"R-627, fictional production",https://example.test/old-guide,Redirect to /guide; destination indexable,Prior direct 200 at /old-guide,Redirect to /guide; terminal 200,https://example.test/guide,X-Robots-Tag: noindex,R-627 before and after traces,HOLD indexability acceptance,Release SEO reviewer
