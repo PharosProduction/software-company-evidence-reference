@@ -1,0 +1,2 @@
+field_category,diagnostic_job,allowed_representation,redaction_rule,destination,access_owner,synthetic_test_ref,review_result,exception_owner
+Callback payload,Route the missing-status case,T-649 and MISSING_STATUS,Select internal reference and category before export,Restricted support ticket export,Support operations lead,"R-649-T1, synthetic identity image marker",OPEN: ticket export has not been inspected,KYC integration lead
