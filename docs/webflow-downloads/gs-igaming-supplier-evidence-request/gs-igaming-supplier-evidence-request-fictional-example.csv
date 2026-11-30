@@ -1,0 +1,2 @@
+request_id,supplier,buyer_decision,module_and_context,requested_artifact,acceptance_condition,supplier_reply,evidence_reference,review_state_and_next_action,review_owner
+R-650-01,Fictional supplier,Decide support route for adapter,AH-UAT / J-4,Redacted launch trace,"Reference, reason and receiving role visible",Trace E-650-D; provider view restricted,"E-650-D, fictional",Conditional: confirm lookup with operator support role,Operator integration lead
