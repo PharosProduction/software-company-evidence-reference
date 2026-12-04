@@ -1,0 +1,2 @@
+case_id,old_url,request_variant,expected_target,observed_status,observed_chain,observed_target,checked_at,evidence_ref,owner
+M-28,https://old.example/product,GET /product?source=partner,https://shop.example/catalog/product?source=partner,NOT_RUN,,,,MAP-M28 approved mapping only,Migration test lead
