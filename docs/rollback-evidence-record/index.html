@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollback Evidence Record: 3 Examples | Pharos Production</title>
+  <meta name="description" content="Inspect three fictional rollback records. Compare the running build and retained data, then see who owns the next verification step.">
+  <link rel="canonical" href="https://pharosproduction.github.io/software-company-evidence-reference/rollback-evidence-record/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e2b;
+      --muted: #445955;
+      --paper: #f6f3e9;
+      --surface: #fffdf6;
+      --border: #c7d2c7;
+      --green: #1d5a48;
+      --green-wash: #dbeee2;
+      --open: #75420b;
+      --open-wash: #f7e5be;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: #1c5c4e; text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #007c67; outline-offset: 4px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding-left: 1.75rem; padding-right: 1.75rem; }
+    .masthead { background: var(--ink); color: var(--surface); padding: 1em 0 3.15em; }
+    .masthead .brand { margin: 0 0 1.9em; color: #bbe2d1; font-size: .86em; font-weight: 650; letter-spacing: .07em; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+    h1 { margin: 0 0 .18em; max-width: 18ch; font-size: 4.6rem; font-weight: 500; letter-spacing: -.04em; }
+    .masthead .intro { color: #ebf4ef; max-width: 58ch; margin: 0; font-size: 1.18rem; }
+    .fixture { margin: 1em 0 0; color: #bbd3c9; font-size: .91rem; }
+    main { padding-top: 2.1rem; padding-bottom: 3.2rem; }
+    .controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: center; margin-bottom: 1.25rem; padding: 1.15rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface); }
+    .control { display: grid; gap: .4rem; min-width: 0; }
+    .control label { font-weight: 690; }
+    select { display: block; color: var(--ink); background: #fff; border: 1px solid #859c90; border-radius: .38rem; padding: .55rem .6rem; width: 100%; font: inherit; min-height: 2.75rem; }
+    .filter { display: flex; gap: .55rem; align-items: center; }
+    .filter input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); flex: none; }
+    .filter label { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+    .decision { line-height: 1.32; padding: .55rem .65rem; background: var(--green-wash); color: var(--green); font-weight: 720; border-radius: .4rem; overflow-wrap: anywhere; }
+    .decision[data-state="gap"] { color: var(--open); background: var(--open-wash); }
+    .case { padding: 1.35rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); margin-bottom: 1.2rem; }
+    .case-header { margin-bottom: 1.05rem; }
+    .case h2 { margin: .16em 0 .35em; font-size: 2.45rem; }
+    .case-code { color: var(--green); font: 700 .82em/1.2 ui-monospace, monospace; letter-spacing: .05em; margin: 0; }
+    .case-header p:last-child { color: var(--muted); max-width: 74ch; margin: 0; }
+    .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .track { min-width: 0; padding: 1.05rem 1.05rem 1.75rem; border: 1px solid var(--border); border-radius: .65rem; }
+    .track h3 { margin: 0; font-size: 1.12rem; }
+    .track .owner { color: var(--muted); margin: .12rem 0 .8rem; font-size: .88rem; }
+    .track ol { padding: 0; margin: 0; list-style: none; }
+    .proof { margin-top: .6rem; padding: .8rem; background: #eef3eb; border-left: .25rem solid #77a78f; border-radius: .32rem; overflow-wrap: anywhere; }
+    .proof[data-proof="gap"] { background: #fbefce; border-color: #bc842b; }
+    .proof strong { display: block; line-height: 1.3; }
+    .proof p { margin: .26em 0 0; }
+    .state { color: var(--green); display: block; font-size: .82em; font-weight: 740; margin: 0 0 .22em; }
+    .proof[data-proof="gap"] .state { color: var(--open); }
+    .action { margin: 1rem 0 0; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: .5rem; }
+    .action h3 { font-size: 1rem; margin: 0 0 .3rem; }
+    .action p, .empty { margin: 0; }
+    .empty { padding: .25rem 0; color: var(--muted); }
+    .notes { margin-top: 2.15rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+    .notes h2, .author h2 { margin: 0 0 .42rem; font-size: 1.45rem; }
+    .notes p, .notes ul, .author p { margin: 0; }
+    .notes ul { padding-left: 1.1rem; }
+    .author { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.2rem; }
+    .author-body { display: flex; gap: .9rem; align-items: flex-start; }
+    figure { margin: 0; flex: none; width: 112px; }
+    figure img { display: block; width: 112px; max-width: 100%; height: auto; border-radius: .35rem; }
+    figcaption { margin-top: .22rem; font-size: .73rem; color: var(--muted); }
+    .author p { max-width: 65ch; min-width: 0; }
+    @media (max-width: 700px) {
+      .wrap { padding-left: 1rem; padding-right: 1rem; }
+      h1 { font-size: 2.85rem; }
+      .case h2 { font-size: 1.78rem; }
+      .masthead .intro { font-size: 1.04rem; }
+      .masthead { padding-bottom: 2rem; }
+      main { padding-top: 1.4rem; }
+      .controls { grid-template-columns: minmax(0, 1fr); }
+      .tracks, .notes { display: block; }
+      .track + .track, .notes section + section { margin-top: 1rem; }
+      .controls, .case, .track { padding: .85rem; }
+      .author-body { display: block; }
+      .author-body figure { margin-bottom: .9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="brand">Pharos Production Engineering</p>
+      <h1>Rollback evidence record</h1>
+      <p class="intro">Check the running build and retained data separately. Use the first open check to identify who owns the next action.</p>
+      <p class="fixture">Three fictional records from a workshop booking service.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form class="controls" id="controls" hidden>
+      <div class="control">
+        <label for="case-picker">Example record</label>
+        <select id="case-picker">
+          <option value="RB-41" selected>RB-41 · Data reconciliation open</option>
+          <option value="RB-42">RB-42 · Running build unresolved</option>
+          <option value="RB-43">RB-43 · Both states verified</option>
+        </select>
+      </div>
+      <div class="filter">
+        <input id="open-only" type="checkbox">
+        <label for="open-only">Show open checks only</label>
+      </div>
+      <output id="case-status" class="decision" aria-live="polite" data-state="gap">Keep open · Data owner</output>
+    </form>
+    <div class="examples">
+      <article id="RB-41" class="case" data-case aria-labelledby="rb41-title">
+        <header class="case-header">
+          <p class="case-code">RB-41</p>
+          <h2 id="rb41-title">Data reconciliation open</h2>
+          <p>The previous build serves the booking route. The database kept the newer schema and accepted booking edits during the rollout window.</p>
+        </header>
+        <div class="tracks">
+          <section class="track" data-track="code" data-owner="Release owner" aria-labelledby="rb41-code">
+            <h3 id="rb41-code">Code state</h3>
+            <p class="owner">Release owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Running artifact</strong><p>Build 7.18 observed on all three workers serving the booking API.</p></li>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Booking read</strong><p>Approved test booking returned the expected fields through the active route.</p></li>
+            </ol>
+          </section>
+          <section class="track" data-track="data" data-owner="Data owner" aria-labelledby="rb41-data">
+            <h3 id="rb41-data">Data state</h3>
+            <p class="owner">Data owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Schema retained</strong><p>Schema 29 remains active. Build 7.18 reads the unchanged booking fields.</p></li>
+              <li class="proof" data-proof="gap"><span class="state">Open</span><strong>Accepted edits</strong><p>Four accepted booking edits between 14:20 and 14:40 UTC still need reconciliation against stored records.</p></li>
+            </ol>
+          </section>
+        </div>
+        <p class="empty" data-empty hidden>No open checks in this record.</p>
+        <aside class="action" data-next-action>
+          <h3>Next action · Data owner</h3>
+          <p>Reconcile the four accepted edits against the current bookings. Record any mismatch and its owner before requesting sign-off.</p>
+        </aside>
+      </article>
+      <article id="RB-42" class="case" data-case aria-labelledby="rb42-title">
+        <header class="case-header">
+          <p class="case-code">RB-42</p>
+          <h2 id="rb42-title">Running build unresolved</h2>
+          <p>The data owner reconciled the recovery window. The rollback revision appears on two workers, while the remaining worker has yet to confirm its running build.</p>
+        </header>
+        <div class="tracks">
+          <section class="track" data-track="code" data-owner="Release owner" aria-labelledby="rb42-code">
+            <h3 id="rb42-code">Code state</h3>
+            <p class="owner">Release owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Desired revision</strong><p>Release record names build 8.03. Two workers report that build through the active route.</p></li>
+              <li class="proof" data-proof="gap"><span class="state">Open</span><strong>Serving cohort</strong><p>The third worker has no runtime observation. Its active build and route membership are unresolved.</p></li>
+            </ol>
+          </section>
+          <section class="track" data-track="data" data-owner="Data owner" aria-labelledby="rb42-data">
+            <h3 id="rb42-data">Data state</h3>
+            <p class="owner">Data owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Recovery point</strong><p>Booking restore receipt records the expected 08:15 UTC recovery point.</p></li>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Edits after recovery point</strong><p>All three accepted edits in the recovery window match their recovered booking records.</p></li>
+            </ol>
+          </section>
+        </div>
+        <p class="empty" data-empty hidden>No open checks in this record.</p>
+        <aside class="action" data-next-action>
+          <h3>Next action · Release owner</h3>
+          <p>Identify the third worker's deployed build and confirm whether it still serves traffic. Attach a fresh cohort check to the release record.</p>
+        </aside>
+      </article>
+      <article id="RB-43" class="case" data-case aria-labelledby="rb43-title">
+        <header class="case-header">
+          <p class="case-code">RB-43</p>
+          <h2 id="rb43-title">Both states verified</h2>
+          <p>The previous build serves the whole cohort. Schema 31 remained in place, and the data owner confirmed compatibility and reconciled the affected booking edits.</p>
+        </header>
+        <div class="tracks">
+          <section class="track" data-track="code" data-owner="Release owner" aria-labelledby="rb43-code">
+            <h3 id="rb43-code">Code state</h3>
+            <p class="owner">Release owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Active artifact</strong><p>Build 8.05 confirmed across the complete active cohort.</p></li>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Booking smoke test</strong><p>The agreed booking read and test edit completed through the active route.</p></li>
+            </ol>
+          </section>
+          <section class="track" data-track="data" data-owner="Data owner" aria-labelledby="rb43-data">
+            <h3 id="rb43-data">Data state</h3>
+            <p class="owner">Data owner</p>
+            <ol>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Retained schema</strong><p>Build 8.05 passed the specified read and write compatibility checks against schema 31.</p></li>
+              <li class="proof" data-proof="verified"><span class="state">Verified</span><strong>Window reconciled</strong><p>All five accepted edits in the affected window match their stored booking records.</p></li>
+            </ol>
+          </section>
+        </div>
+        <p class="empty" data-empty hidden>No open checks in this record.</p>
+        <aside class="action" data-next-action>
+          <h3>Next action · Incident owner</h3>
+          <p>Review the evidence from both owners and decide whether the incident can close. Retain the cohort and reconciliation scope with the decision.</p>
+        </aside>
+      </article>
+    </div>
+    <div class="notes">
+      <section aria-labelledby="use-title">
+        <h2 id="use-title">Use in a release review</h2>
+        <p>Record the active cohort, observed time and artifact in the code track. Give the data track a schema, a time window and a reconciliation method. Attach the missing observation to one next action. For related delivery work, see <a href="https://pharosproduction.com/services/software-development/">Pharos Production - custom software development services</a>.</p>
+      </section>
+      <section aria-labelledby="refs-title">
+        <h2 id="refs-title">Technical references</h2>
+        <ul>
+          <li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment">Kubernetes on Deployment rollback scope</a></li>
+          <li><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup on restore testing</a></li>
+          <li><a href="https://sre.google/workbook/canarying-releases/">Google SRE on release cohorts</a></li>
+        </ul>
+      </section>
+    </div>
+    <footer class="author">
+      <h2>About the author</h2>
+      <div class="author-body">
+        <figure>
+          <img src="data:image/jpeg;base64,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" width="112" height="112" alt="Portrait of Dmytro Nasyrov wearing a dark suit and light blue shirt against a dark background.">
+          <figcaption>Photo supplied by the author.</figcaption>
+        </figure>
+        <p><em>Written by <a href="https://pharosproduction.com/dmytro-nasyrov/">Dmytro Nasyrov</a> PhD, software architect with 24 years of production experience. Dmytro is the founder and CTO of Pharos Production. He works on production software architecture for FinTech, AI, Web3 and blockchain systems.</em></p>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const controls = document.querySelector("#controls");
+    const picker = document.querySelector("#case-picker");
+    const openOnly = document.querySelector("#open-only");
+    const status = document.querySelector("#case-status");
+    const records = [...document.querySelectorAll("[data-case]")];
+
+    function showRecord() {
+      const active = records.find(record => record.id === picker.value) ?? records[0];
+      const gaps = [...active.querySelectorAll("[data-proof=gap]")];
+      const owners = [...new Set(gaps.map(gap => gap.closest("[data-track]").dataset.owner))];
+      records.forEach(record => { record.hidden = record !== active; });
+
+      for (const proof of active.querySelectorAll("[data-proof]")) {
+        proof.hidden = openOnly.checked && proof.dataset.proof !== "gap";
+      }
+
+      active.querySelector("[data-empty]").hidden = !openOnly.checked || gaps.length > 0;
+      status.dataset.state = gaps.length ? "gap" : "ready";
+      status.textContent = gaps.length ? `Keep open · ${owners.join(" and ")}` : "Ready for owner review";
+    }
+
+    picker.addEventListener("change", showRecord);
+    openOnly.addEventListener("change", showRecord);
+    controls.hidden = false;
+    showRecord();
+  </script>
+</body>
+</html>
